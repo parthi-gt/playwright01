@@ -37,12 +37,9 @@ test('DELETE /booking/{id} - delete a booking', async ({ request }) => {
       Cookie: `token=${token}`,
     },
   });
-
   expect(response.status()).toBe(201); // restful-booker returns 201 on successful delete
-
   // Step 4: confirm it's gone - GET should now return 404
   const getResponse = await request.get(`${BASE_URL}/booking/${bookingid}`);
   expect(getResponse.status()).toBe(404);
-
   console.log(`Booking ${bookingid} deleted successfully`);
 });

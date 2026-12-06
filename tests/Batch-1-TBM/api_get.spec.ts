@@ -21,15 +21,11 @@ test('GET /booking/{id} - fetch a booking', async ({ request }) => {
     },
   });
   const { bookingid } = await createResponse.json();
-
   // Step 2: GET that booking by id
   const response = await request.get(`${BASE_URL}/booking/${bookingid}`);
-
   expect(response.status()).toBe(200);
-
   const body = await response.json();
   console.log('Fetched booking:', body);
-
   expect(body.firstname).toBe('Jim');
   expect(body.lastname).toBe('Brown');
 });

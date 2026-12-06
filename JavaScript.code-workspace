@@ -1,0 +1,29 @@
+{
+	"folders": [
+		{
+			"path": "../../JavaScript"
+		},
+		{
+			"path": "../../Play Wright"
+		},
+		{
+			"path": "../../JavaScript+Code+files/JavaScript Code files"
+		},
+		{
+			"path": "../../TypeScript"
+		},
+		{
+			"path": "../../PWDemo"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../TRY/TypeScript02"
+		}
+	],
+	"settings": {
+		"editor.fontSize": 18,
+		"editor.cursorBlinking": "expand"
+	}
+}

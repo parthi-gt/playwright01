@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:bdd": "bddgen && playwright test --project=bdd"
+    "test:bdd": "bddgen && playwright test --project=bdd",
+    "test:cucumber": "bddgen && playwright test --project=cucumber"
   },
   "keywords": [],
   "author": "",
@@ -14,11 +15,15 @@
   "devDependencies": {
     "@applitools/eyes-playwright": "^1.36.0",
     "@cucumber/cucumber": "^13.2.1",
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.2.0",
     "@typescript-eslint/eslint-plugin": "^8.67.0",
     "@typescript-eslint/parser": "^8.67.0",
+    "allure-playwright": "^3.15.0",
     "eslint": "^9.39.5",
     "playwright-bdd": "^9.2.0"
+  },
+  "overrides": {
+    "webdriver": "^10.2.0"
   }
 }

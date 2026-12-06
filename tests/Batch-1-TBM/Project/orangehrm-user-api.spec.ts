@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { AdminUsersPage } from '../pages/AdminUsersPage';
-import { AddUserPage } from '../pages/AddUserPage';
+import { LoginPage } from './LoginPage';
+import { AdminUsersPage } from './AdminUsersPage';
+import { AddUserPage } from './AddUserPage';
 
 /**
  * OrangeHRM - Create User (via UI) + Search Created User (via UI)
