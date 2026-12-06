@@ -124,15 +124,19 @@ await page.waitForTimeout(3000);
 
 //frame
 test.only("frame", async ({ page }) => {
-  await page.goto("https://playground.bondaracademy.com/pages/iot-dashboard");
-
-  await page.getByText("Modal & Overlays").click();
-  await page.getByText("Dialog", { exact: true }).click();
-  await page.waitForTimeout(3000);
+  // Go straight to the Dialog page: on mobile screens the sidebar menu
+  // ("Modal & Overlays" > "Dialog") is hidden, so clicking it times out
+  await page.goto("https://playground.bondaracademy.com/pages/modal-overlays/dialog");
 
  const frameLocator=page.frameLocator('[data-cy="esc-close-iframe"]')
 await frameLocator.getByRole("button",{name:'Open Dialog with esc close'}).click()
+// The button is in the iframe, but the dialog opens on the main page
+await expect(page.locator("nb-dialog-container")).toBeVisible()
+// WebKit (Safari) keeps keyboard focus inside the iframe, so Escape never reaches
+// the dialog. Click the dialog header first to move focus to the main page.
+await page.locator("nb-dialog-container nb-card-header").click()
 await page.keyboard.press("Escape")
+await expect(page.locator("nb-dialog-container")).toHaveCount(0)
   await page.waitForTimeout(3000);
 
 
