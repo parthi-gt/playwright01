@@ -1,7 +1,11 @@
 import { test, expect, Locator } from '@playwright/test';
 
+// demo.nopcommerce.com blocks automated browsers with a Cloudflare check,
+// so this uses demowebshop.tricentis.com (also a nopCommerce store, same pages).
 test("Verify LOGO", async ({ page }) => {
-  await page.goto("https://demo.nopcommerce.com/");
+  await page.goto("https://demowebshop.tricentis.com/");
+
+  await expect(page.getByRole("img", { name: "Tricentis Demo Web Shop" })).toBeVisible();
 
   const registerLink: Locator = page.getByRole("link", { name: "Register" });
   await expect(registerLink).toBeVisible();
@@ -20,5 +24,6 @@ test("Verify LOGO", async ({ page }) => {
   await page.getByLabel('Last name:').fill('Kennedy');
   await page.getByLabel('Email:').fill('usa@wk.com');
 
-  await page.getByPlaceholder('Search store').fill('Mobile'); 
+  // On this site "Search store" is the box's default value, not a placeholder
+  await page.locator('#small-searchterms').fill('Mobile');
 });

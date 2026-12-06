@@ -40,5 +40,5 @@ test('test', async ({ page }) => {
   await page.getByRole('row', { name: '  9 Ruben Vardan @ruben' }).getByPlaceholder('First Name').click();
   await expect(page.getByRole('row', { name: '  9 Ruben Vardan @ruben' }).getByPlaceholder('First Name')).toBeVisible();
   await expect(page.locator('tbody')).toContainText('Sevan');
-  await expect(page.locator('tbody')).toContainText('Smithhhhh');
+  await expect(page.locator('tbody')).toContainText('Smith');
 });

@@ -9,6 +9,8 @@ const batch = new BatchInfo('SauceDemo Visual Regression Suite');
 let eyes: Eyes;
 
 test.describe('AI Visual Testing - SauceDemo with Applitools', () => {
+  // Needs an Applitools key: set APPLITOOLS_API_KEY in your environment to run these
+  test.skip(!process.env.APPLITOOLS_API_KEY, 'APPLITOOLS_API_KEY is not set');
 
   test.beforeEach(async ({ page }) => {
     // Step 2: Initialize Eyes and attach it to the Playwright page

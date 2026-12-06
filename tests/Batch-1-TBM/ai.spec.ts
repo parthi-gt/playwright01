@@ -12,7 +12,8 @@ test('Admin can log in, search users, and log out', async ({ page }) => {
 	await expect(page).toHaveURL(/admin\/viewSystemUsers/);
 	await page.getByRole('button', { name: 'Search' }).click();
 
-	await page.getByText('manda user', { exact: true }).click();
+	// The logged-in user's name changes on the demo site, so open the dropdown by its class
+	await page.locator('.oxd-userdropdown-tab').click();
 	await page.getByText('Logout', { exact: true }).click();
 
 	await expect(page).toHaveURL(/auth\/login/);

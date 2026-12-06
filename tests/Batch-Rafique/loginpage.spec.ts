@@ -9,11 +9,16 @@ test('test', async ({ page }) => {
   await page.getByRole('button', { name: 'Log in' }).click();
   await page.getByRole('button', { name: 'Add to cart' }).first().click();
   await page.locator('#add-to-cart-button-2').click();
+  // Clicking with empty recipient fields shows a validation error. Wait for it: the site
+  // ignores another Add to cart click while this request is still running.
+  await expect(page.locator('#bar-notification')).toContainText('Enter valid recipient name');
   await page.getByRole('textbox', { name: 'Recipient\'s Name:' }).click();
   await page.getByRole('textbox', { name: 'Recipient\'s Name:' }).fill('Jeeva R');
   await page.getByRole('textbox', { name: 'Recipient\'s Name:' }).press('Tab');
   await page.getByRole('textbox', { name: 'Recipient\'s Email:' }).fill('jr@yopmail.com');
   await page.locator('#add-to-cart-button-2').click();
+  // Add-to-cart is an AJAX call: wait for the success bar before opening the cart
+  await expect(page.locator('#bar-notification')).toContainText('The product has been added to your');
   await page.getByRole('link', { name: /Shopping cart \(\d+\)/ }).click();
   await page.locator('#termsofservice').check();
   await page.getByRole('button', { name: 'Checkout' }).click();

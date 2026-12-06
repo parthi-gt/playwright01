@@ -37,6 +37,8 @@ export class HomePage {
   }
 
   async selectProductByName(productName: string) {
+    // Products load via AJAX; wait for them before reading the list
+    await this.waitForProductsToLoad();
     const productElements = await this.productLinks.all();
     
     for (const product of productElements) {

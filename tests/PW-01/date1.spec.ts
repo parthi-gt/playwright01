@@ -30,7 +30,8 @@ async function pickDateFromToday(page: Page, daysFromToday: number) {
     for (let i = 0; i < 24; i++) {
         const text = (await header.textContent()) ?? ""
         if (text.includes(expectedHeader)) break
-        await page.locator(`[data-name="${arrow}"]`).click()
+        // Scope to the calendar: the sidebar menu also has chevron icons
+        await page.locator("nb-calendar-pageable-navigation").locator(`[data-name="${arrow}"]`).click()
     }
 
     await page.locator(".day-cell:not(.bounding-month)").getByText(day, { exact: true }).click()

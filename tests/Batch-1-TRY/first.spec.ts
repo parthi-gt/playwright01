@@ -1,8 +1,9 @@
-import {test} from '@playwright/test';
+import {test, expect} from '@playwright/test';
 
 test('this is the first test', async ({page}) => {
 await page.goto('https://rahulshettyacademy.com/AutomationPractice/');
-page.getByText('Forms').click();
+// This page has no "Forms" link; check the page heading instead
+await expect(page.getByRole('heading', { name: 'Practice Page' })).toBeVisible();
 })
 
 

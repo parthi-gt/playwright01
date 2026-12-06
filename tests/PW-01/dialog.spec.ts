@@ -165,9 +165,14 @@ test.describe("Dialog page - Modal & Overlays", () => {
   test("7a. Random dialog - submit a name", async ({ page }) => {
     await page.getByRole("button", { name: "Enter Name" }).click();
 
-    // Step 1: reminder dialog
-    await expect(dialog(page)).toContainText("Reminder, name should start with capital case!");
-    await dialog(page).getByRole("button", { name: "OK" }).click();
+    // Step 1: reminder dialog - the site shows it only sometimes, so close it if it appears
+    const okBtn = dialog(page).getByRole("button", { name: "OK" });
+    const nameInput = dialog(page).getByPlaceholder("Name");
+    await expect(okBtn.or(nameInput)).toBeVisible();
+    if (await okBtn.isVisible()) {
+      await expect(dialog(page)).toContainText("Reminder, name should start with capital case!");
+      await okBtn.click();
+    }
 
     // Step 2: name prompt dialog
     await expect(dialog(page).locator("nb-card-header")).toHaveText("Enter your name");
@@ -180,13 +185,7 @@ test.describe("Dialog page - Modal & Overlays", () => {
   });
 
   test("7b. Random dialog - Cancel does not add the name", async ({ page }) => {
-    await page.getByRole("button", { name: "Enter Name" }).click();
-    await dialog(page).getByRole("button", { name: "OK" }).click();
-
-    await dialog(page).getByPlaceholder("Name").fill("Cancelled User");
-    await dialog(page).getByRole("button", { name: "Cancel" }).click();
-
-    await expect(dialog(page)).toHaveCount(0);
+    await enterName(page, "Cancelled User", "Cancel"); // handles the optional reminder
     await expect(card(page, "Random dialog")).not.toContainText("Cancelled User");
   });
 

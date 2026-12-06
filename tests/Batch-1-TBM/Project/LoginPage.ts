@@ -14,7 +14,8 @@ export class LoginPage {
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('/web/index.php/auth/login');
+    // Full URL: the global baseURL (localhost:4200) is for a different app
+    await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
   }
 
   async login(username: string, password: string): Promise<void> {
