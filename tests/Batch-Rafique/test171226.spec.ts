@@ -1,0 +1,4 @@
+/*
+Git is a version control tool that runs on your computer. GitHub is an online service that stores your Git code so a team can work on it together.
+Think of Git as the save points in a game. GitHub keeps those saves in the cloud and lets you share them with your team.
+*/
